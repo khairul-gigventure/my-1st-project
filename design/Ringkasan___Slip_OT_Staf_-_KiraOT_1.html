@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KiraOT — Slip Elaun Overtime (OT) Staf</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb596",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "on-tertiary-container": "#ffede6",
+            "on-primary-container": "#eeefff",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "surface-tint": "#0053db",
+            "tertiary-fixed": "#ffdbcd",
+            "primary": "#004ac6",
+            "surface-dim": "#d8dadc",
+            "secondary-container": "#6cf8bb",
+            "surface": "#f7f9fb",
+            "primary-container": "#2563eb",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#434655",
+            "surface-container-low": "#f2f4f6",
+            "outline": "#737686",
+            "on-secondary-container": "#00714d",
+            "surface-variant": "#e0e3e5",
+            "on-secondary-fixed": "#002113",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "secondary": "#006c49",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "secondary-fixed-dim": "#4edea3",
+            "on-error": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#943700",
+            "on-primary-fixed": "#00174b",
+            "outline-variant": "#c3c6d7",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#b4c5ff",
+            "secondary-fixed": "#6ffbbe",
+            "tertiary-container": "#bc4800",
+            "on-tertiary-fixed": "#360f00",
+            "on-secondary-fixed-variant": "#005236",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-surface": "#191c1e",
+            "primary-fixed-dim": "#b4c5ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      main { padding: 0 !important; }
+      .slip-card { box-shadow: none !important; border: 1px solid #c3c6d7 !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased">
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full h-16 sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<a class="flex items-center gap-2.5" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-title-md">calculate</span>
+</span>
+<span class="font-title-lg text-title-lg font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">KiraOT</span>
+</a>
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 px-2 py-1.5 rounded-lg" href="#">Dashboard</a>
+<a class="font-label-lg text-label-lg border-b-2 border-primary text-primary dark:text-inverse-primary dark:border-inverse-primary font-semibold pb-1 transition-colors duration-150" href="#">Senarai Staf</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container transition-colors duration-150" id="lang-toggle" type="button">
+<span class="font-semibold text-primary">BM</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant">EN</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+<div class="no-print flex flex-wrap items-center justify-between gap-4 mb-6">
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-title-md">arrow_back</span>
+<span>Kembali ke Dashboard</span>
+</a>
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-150" id="copy-btn" type="button">
+<span class="material-symbols-outlined text-title-md text-on-surface-variant">content_copy</span>
+<span>Salin Ringkasan</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-title-md text-on-surface-variant">edit</span>
+<span>Edit Kiraan</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors duration-150 shadow-sm" id="export-btn" type="button">
+<span class="material-symbols-outlined text-title-md">picture_as_pdf</span>
+<span>Eksport PDF</span>
+</button>
+</div>
+</div>
+<section class="slip-card bg-surface-container-lowest rounded-xl border border-outline-variant/70 shadow-sm overflow-hidden">
+<div class="p-6 sm:p-8 border-b border-outline-variant/60">
+<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-wider mb-1.5">Dokumen Rasmi Penggajian</p>
+<h1 class="font-headline-md text-headline-md text-on-surface">Slip Elaun Overtime (OT) — Disember 2026</h1>
+</div>
+<span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-md text-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Selesai
+          </span>
+</div>
+<div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-surface-container-low/70 border border-outline-variant/50">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Nama Staf</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Ahmad Faizal bin Rosli</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Jawatan</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5">Eksekutif Operasi</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Kadar Asas</p>
+<p class="font-title-md text-title-md text-on-surface mt-0.5 tabular-nums">RM 15.00 / jam</p>
+</div>
+</div>
+</div>
+<div class="p-6 sm:p-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-title-md text-title-md text-on-surface">Pecahan Sesi Overtime</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 sesi direkodkan</span>
+</div>
+<div class="overflow-x-auto rounded-xl border border-outline-variant/60">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/60">
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">Tarikh</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">Jenis Hari &amp; Kadar</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant text-right">Jam OT</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant text-right">Jumlah (RM)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">04 Dis 2026 (Jumaat)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+                    Hari Bekerja Biasa
+                    <span class="px-2 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">1.5x</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums">3.5 jam</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">RM 78.75</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">09 Dis 2026 (Rabu)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+                    Hari Bekerja Biasa
+                    <span class="px-2 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">1.5x</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums">4.0 jam</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">RM 90.00</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">14 Dis 2026 (Isnin)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+                    Hari Bekerja Biasa
+                    <span class="px-2 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">1.5x</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums">3.0 jam</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">RM 67.50</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">18 Dis 2026 (Jumaat)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+                    Hari Bekerja Biasa
+                    <span class="px-2 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">1.5x</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums">4.5 jam</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">RM 101.25</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors duration-150">
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">23 Dis 2026 (Rabu)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+                    Hari Bekerja Biasa
+                    <span class="px-2 py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">1.5x</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums">3.5 jam</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">RM 78.75</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-6 p-6 rounded-xl bg-primary-fixed/30 border border-primary-fixed-dim flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<p class="font-label-md text-label-md text-on-primary-fixed-variant uppercase tracking-wider">Jumlah Keseluruhan Elaun OT</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+              Tempoh terkumpul: <span class="font-semibold text-on-surface tabular-nums">18.5 jam</span> (Kadar Asas RM 15.00 / jam)
+            </p>
+</div>
+<div class="sm:text-right">
+<p class="font-headline-lg text-headline-lg text-primary tabular-nums">RM 416.25</p>
+</div>
+</div>
+</div>
+<div class="px-6 sm:px-8 py-4 bg-surface-container-low/60 border-t border-outline-variant/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dijana secara automatik oleh sistem KiraOT HR Malaysia.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">Rujukan: OT-202612-0042</p>
+</div>
+</section>
+</main>
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-lg font-body-md text-body-md" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed-dim">check_circle</span>
+<span id="toast-msg">Ringkasan berjaya disalin!</span>
+</div>
+<script>
+    const copyBtn = document.getElementById('copy-btn');
+    const exportBtn = document.getElementById('export-btn');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    copyBtn.addEventListener('click', () => {
+      const summary = [
+        'Slip Elaun Overtime (OT) — Disember 2026',
+        'Nama: Ahmad Faizal bin Rosli',
+        'Jawatan: Eksekutif Operasi',
+        'Kadar Asas: RM 15.00 / jam',
+        'Jumlah Jam OT: 18.5 jam',
+        'Jumlah Elaun OT: RM 416.25',
+        'Status: Selesai'
+      ].join('\n');
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(summary).then(() => {
+          showToast('Ringkasan slip OT berjaya disalin ke papan klip.');
+        });
+      } else {
+        showToast('Ringkasan slip OT berjaya disalin.');
+      }
+    });
+
+    exportBtn.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body></html>

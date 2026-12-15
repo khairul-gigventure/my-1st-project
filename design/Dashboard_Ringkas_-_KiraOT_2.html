@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KiraOT — Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb596",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "on-tertiary-container": "#ffede6",
+            "on-primary-container": "#eeefff",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "surface-tint": "#0053db",
+            "tertiary-fixed": "#ffdbcd",
+            "primary": "#004ac6",
+            "surface-dim": "#d8dadc",
+            "secondary-container": "#6cf8bb",
+            "surface": "#f7f9fb",
+            "primary-container": "#2563eb",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#434655",
+            "surface-container-low": "#f2f4f6",
+            "outline": "#737686",
+            "on-secondary-container": "#00714d",
+            "surface-variant": "#e0e3e5",
+            "on-secondary-fixed": "#002113",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "secondary": "#006c49",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "secondary-fixed-dim": "#4edea3",
+            "on-error": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#943700",
+            "on-primary-fixed": "#00174b",
+            "outline-variant": "#c3c6d7",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#b4c5ff",
+            "secondary-fixed": "#6ffbbe",
+            "tertiary-container": "#bc4800",
+            "on-tertiary-fixed": "#360f00",
+            "on-secondary-fixed-variant": "#005236",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-surface": "#191c1e",
+            "primary-fixed-dim": "#b4c5ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full h-16 sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+</div>
+<span class="font-title-lg text-title-lg font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">KiraOT</span>
+</a>
+<!-- Center Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="font-label-lg text-label-lg border-b-2 border-primary text-primary dark:text-inverse-primary dark:border-inverse-primary font-semibold pb-1 transition-colors duration-150" href="#">
+          Dashboard
+        </a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface px-3 py-1.5 rounded-lg transition-colors duration-150" href="#">
+          Senarai Staf
+        </a>
+</nav>
+<!-- Trailing Primary Action: BM | EN Pill Toggle -->
+<div class="flex items-center gap-3">
+<div aria-label="Language toggle" class="inline-flex items-center bg-surface-container-low border border-outline-variant rounded-full p-0.5" role="group">
+<button class="px-3 py-1 rounded-full font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all duration-150" id="btn-bm" onclick="setLang('BM')" type="button">
+            BM
+          </button>
+<span class="text-outline-variant font-label-md text-label-md px-0.5 select-none">|</span>
+<button class="px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150" id="btn-en" onclick="setLang('EN')" type="button">
+            EN
+          </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+<!-- Page Header: Month Title & Primary CTA -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md mb-1">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span data-i18n="period_label">Tempoh Penggajian Semasa</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Disember 2026</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-4 py-2.5 rounded-lg transition-colors duration-150 card-shadow" onclick="showToast('Membuka kalkulator Kira OT baharu...')" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Kira OT</span>
+</button>
+</div>
+</div>
+<!-- 3 Summary KPI Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Jumlah Bajet OT -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 card-shadow flex items-start justify-between">
+<div class="space-y-2">
+<p class="font-label-lg text-label-lg text-on-surface-variant" data-i18n="kpi_budget">Jumlah Bajet OT</p>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums">RM 3,420.50</p>
+<p class="font-body-sm text-body-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span data-i18n="kpi_budget_sub">Diluluskan untuk Disember</span>
+</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+<!-- Card 2: Jumlah Jam OT -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 card-shadow flex items-start justify-between">
+<div class="space-y-2">
+<p class="font-label-lg text-label-lg text-on-surface-variant" data-i18n="kpi_hours">Jumlah Jam OT</p>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums">136.5 jam</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="kpi_hours_sub">Purata 13.7 jam / staf</p>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container-low flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[22px]">schedule</span>
+</div>
+</div>
+<!-- Card 3: Staf Selesai -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 card-shadow flex items-start justify-between">
+<div class="space-y-2">
+<p class="font-label-lg text-label-lg text-on-surface-variant" data-i18n="kpi_staff">Staf Selesai</p>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums">6 / 10</p>
+<div class="w-36 h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 60%;"></div>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-secondary-container/40 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">task_alt</span>
+</div>
+</div>
+</section>
+<!-- Staff OT Table Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl card-shadow overflow-hidden">
+<!-- Table Header Bar -->
+<div class="px-6 py-4 border-b border-outline-variant/60 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface" data-i18n="table_title">Senarai Kiraan OT Staf</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="table_sub">Semak rekod jam kerja lebih masa dan jumlah elaun bulanan</p>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-3">
+<div aria-label="Status filter" class="inline-flex items-center bg-surface-container-low border border-outline-variant/60 rounded-full p-0.5 self-start sm:self-auto" role="group">
+<button class="status-pill px-3 py-1 rounded-full font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all duration-150" data-status="all" onclick="setStatusFilter('all')" type="button">
+Semua
+</button>
+<button class="status-pill px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150" data-status="Selesai" onclick="setStatusFilter('Selesai')" type="button">
+Selesai
+</button>
+<button class="status-pill px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150" data-status="Belum Kira" onclick="setStatusFilter('Belum Kira')" type="button">
+Belum Kira
+</button>
+</div>
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg border border-outline-variant bg-surface text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all duration-150" id="staff-search" oninput="filterTable()" placeholder="Cari nama atau jawatan..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Responsive Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 border-b border-outline-variant/60">
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" data-i18n="col_name">Nama Staf</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" data-i18n="col_role">Jawatan</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right" data-i18n="col_hours">Jumlah Jam</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right" data-i18n="col_allowance">Jumlah Elaun (RM)</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider" data-i18n="col_status">Status</th>
+<th class="px-6 py-3.5 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right" data-i18n="col_action">Tindakan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50" id="staff-tbody">
+<!-- Row 1: Ahmad Faizal bin Rosli -->
+<tr class="staff-row hover:bg-surface-container-low/50 transition-colors duration-150" data-status="Selesai">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-primary font-label-md text-label-md font-semibold flex items-center justify-center shrink-0">AF</div>
+<span class="staff-name font-body-md text-body-md font-medium text-on-surface">Ahmad Faizal bin Rosli</span>
+</div>
+</td>
+<td class="staff-role px-6 py-4 font-body-md text-body-md text-on-surface-variant">Eksekutif Operasi</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface text-right tabular-nums">18.5 jam</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">RM 416.25</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container/40 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Selesai
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors duration-150" onclick="showToast('Memaparkan slip OT Ahmad Faizal bin Rosli')" type="button">
+                  Lihat Slip
+                </button>
+</td>
+</tr>
+<!-- Row 2: Nurul Aina binti Karim -->
+<tr class="staff-row hover:bg-surface-container-low/50 transition-colors duration-150" data-status="Selesai">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-md text-label-md font-semibold flex items-center justify-center shrink-0">NA</div>
+<span class="staff-name font-body-md text-body-md font-medium text-on-surface">Nurul Aina binti Karim</span>
+</div>
+</td>
+<td class="staff-role px-6 py-4 font-body-md text-body-md text-on-surface-variant">Eksekutif HR</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface text-right tabular-nums">12.0 jam</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">RM 270.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container/40 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Selesai
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors duration-150" onclick="showToast('Memaparkan slip OT Nurul Aina binti Karim')" type="button">
+                  Lihat Slip
+                </button>
+</td>
+</tr>
+<!-- Row 3: Jason Tan Wei Ming -->
+<tr class="staff-row hover:bg-surface-container-low/50 transition-colors duration-150" data-status="Belum Kira">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold flex items-center justify-center shrink-0">JT</div>
+<span class="staff-name font-body-md text-body-md font-medium text-on-surface">Jason Tan Wei Ming</span>
+</div>
+</td>
+<td class="staff-role px-6 py-4 font-body-md text-body-md text-on-surface-variant">Jurutera Sokongan</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">0 jam</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface-variant text-right tabular-nums">RM 0.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                  Belum Kira
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors duration-150" onclick="showToast('Membuka kiraan OT untuk Jason Tan Wei Ming')" type="button">
+                  Kira OT
+                </button>
+</td>
+</tr>
+<!-- Row 4: Kavitha Subramaniam -->
+<tr class="staff-row hover:bg-surface-container-low/50 transition-colors duration-150" data-status="Selesai">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md font-semibold flex items-center justify-center shrink-0">KS</div>
+<span class="staff-name font-body-md text-body-md font-medium text-on-surface">Kavitha Subramaniam</span>
+</div>
+</td>
+<td class="staff-role px-6 py-4 font-body-md text-body-md text-on-surface-variant">Akauntan</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface text-right tabular-nums">15.0 jam</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">RM 360.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container/40 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Selesai
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors duration-150" onclick="showToast('Memaparkan slip OT Kavitha Subramaniam')" type="button">
+                  Lihat Slip
+                </button>
+</td>
+</tr>
+<!-- Row 5: Siti Sarah binti Yusof -->
+<tr class="staff-row hover:bg-surface-container-low/50 transition-colors duration-150" data-status="Selesai">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-primary font-label-md text-label-md font-semibold flex items-center justify-center shrink-0">SS</div>
+<span class="staff-name font-body-md text-body-md font-medium text-on-surface">Siti Sarah binti Yusof</span>
+</div>
+</td>
+<td class="staff-role px-6 py-4 font-body-md text-body-md text-on-surface-variant">Penyelaras Logistik</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface text-right tabular-nums">21.0 jam</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface text-right tabular-nums">RM 472.50</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container/40 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Selesai
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors duration-150" onclick="showToast('Memaparkan slip OT Siti Sarah binti Yusof')" type="button">
+                  Lihat Slip
+                </button>
+</td>
+</tr>
+<!-- Row 6: Muhammad Hafiz bin Zulkifli -->
+<tr class="staff-row hover:bg-surface-container-low/50 transition-colors duration-150" data-status="Belum Kira">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold flex items-center justify-center shrink-0">MH</div>
+<span class="staff-name font-body-md text-body-md font-medium text-on-surface">Muhammad Hafiz bin Zulkifli</span>
+</div>
+</td>
+<td class="staff-role px-6 py-4 font-body-md text-body-md text-on-surface-variant">Juruteknik Fasiliti</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">0 jam</td>
+<td class="px-6 py-4 font-body-md text-body-md font-semibold text-on-surface-variant text-right tabular-nums">RM 0.00</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                  Belum Kira
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors duration-150" onclick="showToast('Membuka kiraan OT untuk Muhammad Hafiz bin Zulkifli')" type="button">
+                  Kira OT
+                </button>
+</td>
+</tr>
+<!-- Empty State Row -->
+<tr class="hidden" id="empty-state-row">
+<td class="px-6 py-10 text-center font-body-md text-body-md text-on-surface-variant" colspan="6">
+Tiada staf ditemui.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="px-6 py-3.5 border-t border-outline-variant/60 bg-surface-container-low/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="table-count-text">Menunjukkan 6 daripada 6 orang staf</p>
+<a class="font-label-md text-label-md text-primary hover:underline inline-flex items-center gap-1" href="#">
+<span>Lihat semua staf</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</section>
+</main>
+<!-- Subtle Toast Notification -->
+<div class="fixed bottom-6 right-6 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg font-body-md text-body-md flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-200 z-50" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">info</span>
+<span id="toast-msg"></span>
+</div>
+<script>
+    let currentStatusFilter = 'all';
+
+    function setLang(lang) {
+      const btnBm = document.getElementById('btn-bm');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'BM') {
+        btnBm.className = 'px-3 py-1 rounded-full font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all duration-150';
+        btnEn.className = 'px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150';
+      } else {
+        btnEn.className = 'px-3 py-1 rounded-full font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all duration-150';
+        btnBm.className = 'px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150';
+      }
+    }
+
+    function setStatusFilter(status) {
+      currentStatusFilter = status;
+      document.querySelectorAll('.status-pill').forEach(pill => {
+        if (pill.dataset.status === status) {
+          pill.className = 'status-pill px-3 py-1 rounded-full font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all duration-150';
+        } else {
+          pill.className = 'status-pill px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150';
+        }
+      });
+      filterTable();
+    }
+
+    function filterTable() {
+      const query = document.getElementById('staff-search').value.trim().toLowerCase();
+      const rows = document.querySelectorAll('#staff-tbody .staff-row');
+      const emptyRow = document.getElementById('empty-state-row');
+      const countText = document.getElementById('table-count-text');
+
+      let visibleCount = 0;
+      const totalCount = rows.length;
+
+      rows.forEach(row => {
+        const name = row.querySelector('.staff-name').textContent.toLowerCase();
+        const role = row.querySelector('.staff-role').textContent.toLowerCase();
+        const status = row.dataset.status;
+
+        const matchesQuery = !query || name.includes(query) || role.includes(query);
+        const matchesStatus = currentStatusFilter === 'all' || status === currentStatusFilter;
+
+        if (matchesQuery && matchesStatus) {
+          row.style.display = '';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyRow.classList.remove('hidden');
+      } else {
+        emptyRow.classList.add('hidden');
+      }
+
+      countText.textContent = `Menunjukkan ${visibleCount} daripada ${totalCount} orang staf`;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+  </script>
+</body></html>

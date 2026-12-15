@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="ms"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>KiraOT — Borang Auto-Kira OT</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb596",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "on-tertiary-container": "#ffede6",
+            "on-primary-container": "#eeefff",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "surface-tint": "#0053db",
+            "tertiary-fixed": "#ffdbcd",
+            "primary": "#004ac6",
+            "surface-dim": "#d8dadc",
+            "secondary-container": "#6cf8bb",
+            "surface": "#f7f9fb",
+            "primary-container": "#2563eb",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#434655",
+            "surface-container-low": "#f2f4f6",
+            "outline": "#737686",
+            "on-secondary-container": "#00714d",
+            "surface-variant": "#e0e3e5",
+            "on-secondary-fixed": "#002113",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "secondary": "#006c49",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "secondary-fixed-dim": "#4edea3",
+            "on-error": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#943700",
+            "on-primary-fixed": "#00174b",
+            "outline-variant": "#c3c6d7",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#b4c5ff",
+            "secondary-fixed": "#6ffbbe",
+            "tertiary-container": "#bc4800",
+            "on-tertiary-fixed": "#360f00",
+            "on-secondary-fixed-variant": "#005236",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-surface": "#191c1e",
+            "primary-fixed-dim": "#b4c5ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full h-16 sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">calculate</span>
+</div>
+<span class="font-title-lg text-title-lg font-bold text-on-surface dark:text-inverse-on-surface">KiraOT</span>
+</a>
+<!-- Center Navigation Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="border-b-2 border-primary text-primary dark:text-inverse-primary dark:border-inverse-primary font-semibold pb-1 font-label-lg text-label-lg transition-colors duration-150" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface px-2 py-1 rounded-lg font-label-lg text-label-lg transition-colors duration-150" href="#">Senarai Staf</a>
+</nav>
+<!-- Trailing Language Toggle -->
+<div class="flex items-center gap-3">
+<button class="px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/60 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors duration-150" id="lang-toggle" type="button">
+          BM | EN
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8">
+<!-- Page Header -->
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md mb-1">
+<span>Dashboard</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-semibold">Borang Auto-Kira OT</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Borang Auto-Kira OT</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Rekod sesi kerja lebih masa staf dan semak kiraan elaun dalam RM secara langsung.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-3.5 py-2 rounded-lg border border-outline-variant/60 self-start sm:self-auto">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span>
+<span class="font-label-lg text-label-lg text-on-surface">Tempoh Gaji: Mac 2025</span>
+</div>
+</div>
+<!-- Two-Column Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Form Card -->
+<section class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/60 shadow-sm">
+<div class="flex items-center justify-between pb-4 mb-6 border-b border-outline-variant/50">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary">edit_document</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">Maklumat Sesi OT</h2>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant">Akta Kerja 1955</span>
+</div>
+<form class="space-y-6" id="ot-form" onsubmit="return false;">
+<!-- Staff Dropdown & Hourly Rate Badge -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="staff-select">Nama Staf</label>
+<div class="flex flex-col sm:flex-row sm:items-center gap-3">
+<div class="relative flex-1">
+<select class="w-full h-10 pl-3.5 pr-10 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors duration-150" id="staff-select">
+<option selected="" value="15.00">Ahmad Faizal bin Rosli — Eksekutif Operasi</option>
+<option value="18.50">Nurul Huda binti Ismail — Penyelia Gudang</option>
+<option value="12.00">Muhammad Hafiz bin Zulkifli — Juruteknik</option>
+<option value="22.00">Siti Aisyah binti Rahman — Akauntan</option>
+</select>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-lg text-label-lg whitespace-nowrap tabular-nums" id="rate-badge">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>RM 15.00/jam</span>
+</div>
+</div>
+</div>
+<!-- Two-Mode Tab Switch -->
+<div>
+<span class="block font-label-lg text-label-lg text-on-surface mb-2">Kaedah Input Masa</span>
+<div class="grid grid-cols-2 p-1 rounded-lg bg-surface-container-low border border-outline-variant/50">
+<button class="py-2 px-3 rounded-md bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm transition-all duration-150 flex items-center justify-center gap-2" id="tab-hours" type="button">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Taip Jumlah Jam</span>
+</button>
+<button class="py-2 px-3 rounded-md text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all duration-150 flex items-center justify-center gap-2" id="tab-range" type="button">
+<span class="material-symbols-outlined text-[18px]">date_range</span>
+<span>Waktu Mula &amp; Tamat</span>
+</button>
+</div>
+</div>
+<!-- Day Type Selector -->
+<div>
+<span class="block font-label-lg text-label-lg text-on-surface mb-2">Jenis Hari &amp; Kadar Gandaan</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" data-label="Hari Biasa" name="day-type" type="radio" value="1.5">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest peer-checked:border-primary peer-checked:bg-primary-fixed/40 transition-all duration-150">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Hari Biasa</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant">1.5x</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Isnin – Jumaat</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" data-label="Hari Rehat" name="day-type" type="radio" value="2.0">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest peer-checked:border-primary peer-checked:bg-primary-fixed/40 transition-all duration-150">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Hari Rehat</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">2.0x</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sabtu / Ahad</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" data-label="Cuti Umum" name="day-type" type="radio" value="3.0">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest peer-checked:border-primary peer-checked:bg-primary-fixed/40 transition-all duration-150">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Cuti Umum</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant">3.0x</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Cuti Diwartakan</p>
+</div>
+</label>
+</div>
+</div>
+<!-- Date & Hours Inputs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="ot-date">Tarikh Sesi OT</label>
+<input class="w-full h-10 px-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20" id="ot-date" type="date" value="2025-03-18">
+</div>
+<!-- Mode 1: Direct Hours -->
+<div id="input-mode-hours">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="ot-hours">Jumlah Jam OT</label>
+<div class="relative">
+<input class="w-full h-10 pl-3.5 pr-14 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20" id="ot-hours" max="24" min="0.5" step="0.5" type="number" value="4.5">
+<span class="absolute right-3.5 top-1/2 -translate-y-1/2 font-label-md text-label-md text-on-surface-variant">jam</span>
+</div>
+</div>
+<!-- Mode 2: Start & End Time (Hidden by default) -->
+<div class="hidden grid grid-cols-2 gap-2" id="input-mode-range">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="ot-start">Mula</label>
+<input class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20" id="ot-start" type="time" value="18:00">
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="ot-end">Tamat</label>
+<input class="w-full h-10 px-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20" id="ot-end" type="time" value="22:30">
+</div>
+</div>
+</div>
+<!-- Add Session Button -->
+<div class="pt-2">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg transition-colors duration-150" id="add-session-btn" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">add_circle</span>
+<span>+ Tambah Sesi OT</span>
+</button>
+</div>
+</form>
+</section>
+<!-- Right Column: Live Preview Summary Card -->
+<aside class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/60 shadow-sm lg:sticky lg:top-24">
+<div class="flex items-center justify-between pb-4 mb-5 border-b border-outline-variant/50">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Ringkasan Kiraan Automatik</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pratonton langsung mengikut sesi ditambah</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Live
+          </span>
+</div>
+<!-- Added Sessions List -->
+<div class="space-y-3 mb-6" id="sessions-list"><div class="p-3.5 rounded-lg border border-outline-variant/60 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors duration-150">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-label-lg text-label-lg text-on-surface">12 Mac 2025</span>
+                <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Hari Biasa 1.5x</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 tabular-nums">
+                4.5 jam × RM 15.00 × 1.5x = <strong class="text-on-surface">RM 101.25</strong>
+              </p>
+            </div>
+            <button type="button" onclick="removeSession(1)" class="text-on-surface-variant hover:text-error p-1 rounded-md transition-colors" title="Padam sesi">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        </div><div class="p-3.5 rounded-lg border border-outline-variant/60 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors duration-150">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-label-lg text-label-lg text-on-surface">15 Mac 2025</span>
+                <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Hari Rehat 2.0x</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 tabular-nums">
+                6.0 jam × RM 15.00 × 2.0x = <strong class="text-on-surface">RM 180.00</strong>
+              </p>
+            </div>
+            <button type="button" onclick="removeSession(2)" class="text-on-surface-variant hover:text-error p-1 rounded-md transition-colors" title="Padam sesi">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        </div><div class="p-3.5 rounded-lg border border-outline-variant/60 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors duration-150">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-label-lg text-label-lg text-on-surface">17 Mac 2025</span>
+                <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">Cuti Umum 3.0x</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 tabular-nums">
+                3.0 jam × RM 15.00 × 3.0x = <strong class="text-on-surface">RM 135.00</strong>
+              </p>
+            </div>
+            <button type="button" onclick="removeSession(3)" class="text-on-surface-variant hover:text-error p-1 rounded-md transition-colors" title="Padam sesi">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        </div></div>
+<!-- Grand Total Box -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/50 mb-6">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Jumlah Keseluruhan OT</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums" id="total-hours-badge">13.5 jam</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dibayar bersama gaji Mac 2025</span>
+<span class="font-headline-lg text-headline-lg text-primary tabular-nums" id="grand-total">RM 416.25</span>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full py-3 px-5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors duration-150 shadow-sm" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Simpan &amp; Tandakan Selesai</span>
+</button>
+<!-- Toast Feedback -->
+<div class="hidden mt-4 p-3 rounded-lg bg-secondary-container/40 border border-secondary/30 text-on-secondary-container font-body-sm text-body-sm flex items-center gap-2" id="save-toast">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+<span>Rekod OT berjaya disimpan dan ditandakan selesai!</span>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    const staffSelect = document.getElementById('staff-select');
+    const rateBadge = document.getElementById('rate-badge');
+    const tabHours = document.getElementById('tab-hours');
+    const tabRange = document.getElementById('tab-range');
+    const inputModeHours = document.getElementById('input-mode-hours');
+    const inputModeRange = document.getElementById('input-mode-range');
+    const otDateInput = document.getElementById('ot-date');
+    const otHoursInput = document.getElementById('ot-hours');
+    const otStartInput = document.getElementById('ot-start');
+    const otEndInput = document.getElementById('ot-end');
+    const addSessionBtn = document.getElementById('add-session-btn');
+    const sessionsList = document.getElementById('sessions-list');
+    const grandTotalEl = document.getElementById('grand-total');
+    const totalHoursBadge = document.getElementById('total-hours-badge');
+    const saveBtn = document.getElementById('save-btn');
+    const saveToast = document.getElementById('save-toast');
+
+    let currentMode = 'hours';
+    let hourlyRate = 15.00;
+
+    // Initial sessions totaling RM 416.25 at RM 15.00/jam
+    // 1) 4.5 * 15 * 1.5 = 101.25
+    // 2) 5.0 * 15 * 2.0 = 150.00
+    // 3) 3.5 * 15 * 3.0 = 157.50
+    // 4) 0.5 * 15 * 1.0? No, 4.5*15*1.5 (101.25) + 6.0*15*2.0 (180.00) + 3.0*15*3.0 (135.00) = 416.25!
+    let sessions = [
+      { id: 1, date: '12 Mac 2025', dayType: 'Hari Biasa', multiplier: 1.5, hours: 4.5 },
+      { id: 2, date: '15 Mac 2025', dayType: 'Hari Rehat', multiplier: 2.0, hours: 6.0 },
+      { id: 3, date: '17 Mac 2025', dayType: 'Cuti Umum', multiplier: 3.0, hours: 3.0 }
+    ];
+
+    function formatDateMalay(isoDate) {
+      if (!isoDate) return '18 Mac 2025';
+      const months = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+      const [y, m, d] = isoDate.split('-');
+      return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
+    }
+
+    function renderSessions() {
+      sessionsList.innerHTML = '';
+      let totalRM = 0;
+      let totalHours = 0;
+
+      sessions.forEach((s) => {
+        const subtotal = s.hours * hourlyRate * s.multiplier;
+        totalRM += subtotal;
+        totalHours += s.hours;
+
+        const item = document.createElement('div');
+        item.className = 'p-3.5 rounded-lg border border-outline-variant/60 bg-surface-container-lowest hover:bg-surface-container-low/50 transition-colors duration-150';
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-label-lg text-label-lg text-on-surface">${s.date}</span>
+                <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">${s.dayType} ${s.multiplier.toFixed(1)}x</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 tabular-nums">
+                ${s.hours.toFixed(1)} jam × RM ${hourlyRate.toFixed(2)} × ${s.multiplier.toFixed(1)}x = <strong class="text-on-surface">RM ${subtotal.toFixed(2)}</strong>
+              </p>
+            </div>
+            <button type="button" onclick="removeSession(${s.id})" class="text-on-surface-variant hover:text-error p-1 rounded-md transition-colors" title="Padam sesi">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        `;
+        sessionsList.appendChild(item);
+      });
+
+      grandTotalEl.textContent = `RM ${totalRM.toFixed(2)}`;
+      totalHoursBadge.textContent = `${totalHours.toFixed(1)} jam`;
+    }
+
+    window.removeSession = function(id) {
+      sessions = sessions.filter(s => s.id !== id);
+      renderSessions();
+    };
+
+    staffSelect.addEventListener('change', (e) => {
+      hourlyRate = parseFloat(e.target.value);
+      rateBadge.querySelector('span:last-child').textContent = `RM ${hourlyRate.toFixed(2)}/jam`;
+      renderSessions();
+    });
+
+    tabHours.addEventListener('click', () => {
+      currentMode = 'hours';
+      tabHours.className = 'py-2 px-3 rounded-md bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm transition-all duration-150 flex items-center justify-center gap-2';
+      tabRange.className = 'py-2 px-3 rounded-md text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all duration-150 flex items-center justify-center gap-2';
+      inputModeHours.classList.remove('hidden');
+      inputModeRange.classList.add('hidden');
+    });
+
+    tabRange.addEventListener('click', () => {
+      currentMode = 'range';
+      tabRange.className = 'py-2 px-3 rounded-md bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm transition-all duration-150 flex items-center justify-center gap-2';
+      tabHours.className = 'py-2 px-3 rounded-md text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all duration-150 flex items-center justify-center gap-2';
+      inputModeRange.classList.remove('hidden');
+      inputModeHours.classList.add('hidden');
+    });
+
+    addSessionBtn.addEventListener('click', () => {
+      const selectedDay = document.querySelector('input[name="day-type"]:checked');
+      const multiplier = parseFloat(selectedDay.value);
+      const dayType = selectedDay.dataset.label;
+      const dateStr = formatDateMalay(otDateInput.value);
+
+      let hours = 0;
+      if (currentMode === 'hours') {
+        hours = parseFloat(otHoursInput.value) || 0;
+      } else {
+        const [sh, sm] = otStartInput.value.split(':').map(Number);
+        const [eh, em] = otEndInput.value.split(':').map(Number);
+        let diff = (eh * 60 + em) - (sh * 60 + sm);
+        if (diff < 0) diff += 24 * 60;
+        hours = Math.round((diff / 60) * 10) / 10;
+      }
+
+      if (hours <= 0) return;
+
+      sessions.push({
+        id: Date.now(),
+        date: dateStr,
+        dayType,
+        multiplier,
+        hours
+      });
+      renderSessions();
+    });
+
+    saveBtn.addEventListener('click', () => {
+      saveToast.classList.remove('hidden');
+      setTimeout(() => {
+        saveToast.classList.add('hidden');
+      }, 3500);
+    });
+
+    renderSessions();
+  </script>
+
+
+</body></html>

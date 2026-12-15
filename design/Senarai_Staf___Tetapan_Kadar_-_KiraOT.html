@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KiraOT — Senarai Staf &amp; Tetapan Kadar</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb596",
+            "on-tertiary-fixed-variant": "#7d2d00",
+            "on-tertiary-container": "#ffede6",
+            "on-primary-container": "#eeefff",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "surface-tint": "#0053db",
+            "tertiary-fixed": "#ffdbcd",
+            "primary": "#004ac6",
+            "surface-dim": "#d8dadc",
+            "secondary-container": "#6cf8bb",
+            "surface": "#f7f9fb",
+            "primary-container": "#2563eb",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#434655",
+            "surface-container-low": "#f2f4f6",
+            "outline": "#737686",
+            "on-secondary-container": "#00714d",
+            "surface-variant": "#e0e3e5",
+            "on-secondary-fixed": "#002113",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "secondary": "#006c49",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "secondary-fixed-dim": "#4edea3",
+            "on-error": "#ffffff",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#943700",
+            "on-primary-fixed": "#00174b",
+            "outline-variant": "#c3c6d7",
+            "inverse-on-surface": "#eff1f3",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#b4c5ff",
+            "secondary-fixed": "#6ffbbe",
+            "tertiary-container": "#bc4800",
+            "on-tertiary-fixed": "#360f00",
+            "on-secondary-fixed-variant": "#005236",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dbe1ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-surface": "#191c1e",
+            "primary-fixed-dim": "#b4c5ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline w-full h-16 sticky top-0 z-30">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<span class="font-title-lg text-title-lg font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">KiraOT</span>
+</a>
+<!-- Centered Navigation Links -->
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150 py-1" href="#">
+          Dashboard
+        </a>
+<a class="font-label-lg text-label-lg border-b-2 border-primary text-primary dark:text-inverse-primary dark:border-inverse-primary font-semibold pb-1 transition-colors duration-150" href="#">
+          Senarai Staf
+        </a>
+</nav>
+<!-- Trailing Primary Action: Language Toggle -->
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md border border-outline-variant/60 transition-colors duration-150" id="langToggle" type="button">
+          BM | EN
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Senarai Staf &amp; Tetapan Kadar</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Urus maklumat pekerja dan kadar asas sejam untuk pengiraan kerja lebih masa (OT).</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-4 py-2.5 rounded-lg transition-colors duration-150 shadow-sm shrink-0" id="openAddModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>+ Tambah Staf</span>
+</button>
+</div>
+<!-- Staff Table Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 shadow-sm overflow-hidden">
+<!-- Subtle Table Toolbar -->
+<div class="px-6 py-4 border-b border-outline-variant/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-container-lowest">
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/70 focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container transition-colors duration-150" id="searchInput" placeholder="Cari nama atau jawatan..." type="text"/>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant">
+          Jumlah Staf: <span class="font-semibold text-on-surface tabular-nums" id="staffCount">8</span>
+</div>
+</div>
+<!-- Responsive Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 bg-surface-container-low/60">
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Nama Staf</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Jawatan</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Kadar Asas Sejam (RM)</th>
+<th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Tindakan</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50" id="staffTableBody">
+<!-- Rows populated by JS -->
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Edit / Add Staff Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-[2px] p-4" id="staffModal">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 shadow-lg w-full max-w-md overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant/50 flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface" id="modalTitle">Tambah Staf Baharu</h2>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-low transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="p-6 space-y-4" id="staffForm">
+<input id="editIndex" type="hidden" value="-1"/>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="staffName">Nama Penuh Staf</label>
+<input class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" id="staffName" placeholder="Contoh: Ahmad Faizal bin Rosli" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="staffRole">Jawatan</label>
+<input class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" id="staffRole" placeholder="Contoh: Eksekutif Operasi" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="staffRate">Kadar Asas Sejam</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-label-lg text-label-lg text-on-surface-variant">RM</span>
+<input class="w-full h-10 pl-11 pr-14 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container" id="staffRate" min="1" placeholder="15.00" required="" step="0.50" type="number"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 font-body-sm text-body-sm text-on-surface-variant">/jam</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" id="cancelModalBtn" type="button">
+            Batal
+          </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-colors" type="submit">
+            Simpan
+          </button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const staffData = [
+      { name: "Ahmad Faizal bin Rosli", role: "Eksekutif Operasi", rate: 15.00 },
+      { name: "Nurul Aina binti Karim", role: "Penyelaras Logistik", rate: 16.50 },
+      { name: "Jason Tan Wei Ming", role: "Juruteknik Kanan", rate: 18.00 },
+      { name: "Kavitha Subramaniam", role: "Pegawai Sumber Manusia", rate: 19.50 },
+      { name: "Muhammad Haziq bin Zulkifli", role: "Pembantu Gudang", rate: 12.50 },
+      { name: "Siti Sarah binti Ahmad", role: "Kerani Akaun", rate: 14.00 },
+      { name: "Chong Mei Ling", role: "Penyelia Pengeluaran", rate: 21.00 },
+      { name: "Faridah binti Hassan", role: "Pegawai Khidmat Pelanggan", rate: 15.50 }
+    ];
+
+    const tableBody = document.getElementById("staffTableBody");
+    const staffCountEl = document.getElementById("staffCount");
+    const searchInput = document.getElementById("searchInput");
+
+    const modal = document.getElementById("staffModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const staffForm = document.getElementById("staffForm");
+    const editIndexInput = document.getElementById("editIndex");
+    const staffNameInput = document.getElementById("staffName");
+    const staffRoleInput = document.getElementById("staffRole");
+    const staffRateInput = document.getElementById("staffRate");
+
+    function getInitials(name) {
+      return name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(part => part[0].toUpperCase())
+        .join("");
+    }
+
+    function renderTable(filterText = "") {
+      const query = filterText.trim().toLowerCase();
+      const filtered = staffData
+        .map((item, idx) => ({ ...item, originalIndex: idx }))
+        .filter(item =>
+          item.name.toLowerCase().includes(query) ||
+          item.role.toLowerCase().includes(query)
+        );
+
+      staffCountEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-12 px-6 text-center text-on-surface-variant font-body-md text-body-md">
+              Tiada rekod staf ditemui.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = filtered.map(staff => `
+        <tr class="hover:bg-surface-container-low/70 transition-colors duration-150">
+          <td class="py-4 px-6">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-label-md text-label-md font-semibold shrink-0">
+                ${getInitials(staff.name)}
+              </div>
+              <span class="font-title-md text-title-md text-on-surface">${staff.name}</span>
+            </div>
+          </td>
+          <td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">
+            ${staff.role}
+          </td>
+          <td class="py-4 px-6 text-right">
+            <span class="font-title-md text-title-md text-on-surface tabular-nums">RM ${staff.rate.toFixed(2)}</span>
+            <span class="font-body-sm text-body-sm text-on-surface-variant">/jam</span>
+          </td>
+          <td class="py-4 px-6 text-right">
+            <button type="button" onclick="openEditModal(${staff.originalIndex})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-md text-label-md transition-colors duration-150">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">edit</span>
+              <span>Edit</span>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openAddModal() {
+      editIndexInput.value = "-1";
+      modalTitle.textContent = "Tambah Staf Baharu";
+      staffNameInput.value = "";
+      staffRoleInput.value = "";
+      staffRateInput.value = "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      staffNameInput.focus();
+    }
+
+    window.openEditModal = function(index) {
+      const staff = staffData[index];
+      editIndexInput.value = index;
+      modalTitle.textContent = "Edit Maklumat Staf";
+      staffNameInput.value = staff.name;
+      staffRoleInput.value = staff.role;
+      staffRateInput.value = staff.rate.toFixed(2);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      staffRateInput.focus();
+    };
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    staffForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idx = parseInt(editIndexInput.value, 10);
+      const newEntry = {
+        name: staffNameInput.value.trim(),
+        role: staffRoleInput.value.trim(),
+        rate: parseFloat(staffRateInput.value)
+      };
+
+      if (idx >= 0) {
+        staffData[idx] = newEntry;
+      } else {
+        staffData.unshift(newEntry);
+      }
+
+      closeModal();
+      renderTable(searchInput.value);
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      renderTable(e.target.value);
+    });
+
+    renderTable();
+  </script>
+</body></html>

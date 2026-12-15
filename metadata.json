@@ -1,0 +1,6 @@
+{
+  "name": "KiraOT",
+  "description": "Sistem pengiraan elaun kerja lebih masa (OT), pengurusan kadar staf, dan penjanaan slip gaji OT mengikut Akta Kerja 1955.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
